@@ -1,0 +1,418 @@
+/* --- 全局與變數 --- */
+:root {
+    --bg-dark: #0f0f11;
+    --text-light: #f2f2f5;
+    --text-dim: #a1a1a6;
+    /* Liquid Glass 核心變數 */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shine: rgba(255, 255, 255, 0.4);
+    --highlight: #00d2ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    /* 防止背景球撐開卷軸 */
+}
+
+/* --- 背景流體動畫 (製造 Liquid 氛圍) --- */
+.fluid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: #4a00e0;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: #8e2de2;
+    animation-delay: -2s;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 40%;
+    width: 300px;
+    height: 300px;
+    background: #00d2ff;
+    animation-delay: -5s;
+    filter: blur(60px);
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, 50px) scale(1.1);
+    }
+}
+
+/* --- 主容器 --- */
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    padding: 60px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* --- 網格系統 (6種植物) --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* --- Liquid Glass Card (核心樣式) --- */
+.liquid-card {
+    position: relative;
+    height: 420px;
+    border-radius: 30px;
+    padding: 20px;
+    cursor: pointer;
+
+    /* 1. 背景極度透明 */
+    background: var(--glass-bg);
+
+    /* 2. 強力模糊 (磨砂感) */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    /* 3. 邊框 (玻璃邊緣) */
+    border: 1px solid var(--glass-border);
+
+    /* 4. 關鍵：多重內陰影模擬厚度與高光 (Liquid Effect) */
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.05),
+        /* 內部微光 */
+        inset 1px 1px 0px rgba(255, 255, 255, 0.2),
+        /* 上緣高光 */
+        0 20px 40px rgba(0, 0, 0, 0.4);
+    /* 外部投影 */
+
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.liquid-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    /* Hover 時增加亮度與玻璃通透感 */
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.1),
+        inset 1px 1px 0px rgba(255, 255, 255, 0.4),
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 20px var(--highlight);
+    /* 外發光 */
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.img-box {
+    width: 100%;
+    height: 75%;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.liquid-card:hover img {
+    transform: scale(1.1);
+}
+
+.card-text {
+    text-align: center;
+}
+
+.card-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.card-text span {
+    font-family: 'Noto Serif TC', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* --- 詳細視窗 (Liquid Modal) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.liquid-modal {
+    width: 90%;
+    max-width: 1000px;
+    height: 80vh;
+
+    background: rgba(20, 20, 25, 0.8);
+    backdrop-filter: blur(40px);
+    /* 更強的模糊 */
+    -webkit-backdrop-filter: blur(40px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.9) translateY(50px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* 內部發光 */
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.modal-overlay.active .liquid-modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-layout {
+    display: flex;
+    height: 100%;
+}
+
+.modal-visual {
+    flex: 1;
+    height: 100%;
+    position: relative;
+}
+
+.modal-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 圖片上的漸層遮罩，讓文字銜接更順 */
+.modal-visual::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 50%, rgba(20, 20, 25, 1));
+}
+
+.modal-content {
+    flex: 1.2;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.modal-content h2 {
+    font-size: 3rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.scientific {
+    font-family: 'Noto Serif TC', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.scroll-content {
+    overflow-y: auto;
+    padding-right: 20px;
+    /* 自訂捲軸樣式 */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.scroll-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h4 {
+    color: var(--highlight);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+section p,
+section ul {
+    line-height: 1.8;
+    color: #ddd;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+section ul {
+    list-style: none;
+    padding-left: 10px;
+}
+
+section li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+section li::before {
+    content: '•';
+    color: var(--highlight);
+    position: absolute;
+    left: 0;
+}
+
+.fun-fact {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+    border-left: 4px solid var(--highlight);
+}
+
+.close-btn {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    background: #ff4757;
+    border-color: #ff4757;
+    transform: rotate(90deg);
+}
+
+/* RWD 手機適配 */
+@media (max-width: 900px) {
+    .modal-layout {
+        flex-direction: column;
+    }
+
+    .modal-visual {
+        height: 300px;
+        flex: none;
+    }
+
+    .modal-visual::after {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(20, 20, 25, 1));
+    }
+
+    .modal-content {
+        padding: 30px;
+    }
+
+    .liquid-modal {
+        height: 90vh;
+        overflow-y: auto;
+    }
+
+    .scroll-content {
+        overflow: visible;
+    }
+}

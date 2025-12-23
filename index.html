@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>室內植栽收藏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="fluid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="main-container">
+        <header>
+            <div class="glass-title">
+                <h1>室內植栽收藏</h1>
+                <p>林晏丞 · 吳金洋</p>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <div class="liquid-card" onclick="openModal('monstera')">
+                <div class="img-box">
+                    <img src="image/Monstera.webp" alt="龜背芋">
+                </div>
+                <div class="card-text">
+                    <h3>龜背芋</h3>
+                    <span>Monstera deliciosa</span>
+                </div>
+            </div>
+
+            <div class="liquid-card" onclick="openModal('staghorn')">
+                <div class="img-box">
+                    <img src="image/Staghorn.jpg" alt="鹿角蕨">
+                </div>
+                <div class="card-text">
+                    <h3>鹿角蕨</h3>
+                    <span>Platycerium</span>
+                </div>
+            </div>
+
+            <div class="liquid-card" onclick="openModal('fiddle')">
+                <div class="img-box">
+                    <img src="image/Fiddle.webp" alt="琴葉榕">
+                </div>
+                <div class="card-text">
+                    <h3>琴葉榕</h3>
+                    <span>Ficus lyrata</span>
+                </div>
+            </div>
+
+            <div class="liquid-card" onclick="openModal('snake')">
+                <div class="img-box">
+                    <img src="image/Snake+Plant.jpg" alt="虎尾蘭">
+                </div>
+                <div class="card-text">
+                    <h3>虎尾蘭</h3>
+                    <span>Sansevieria</span>
+                </div>
+            </div>
+
+            <div class="liquid-card" onclick="openModal('pearls')">
+                <div class="img-box">
+                    <img src="image/Pearls.webp" alt="綠之鈴">
+                </div>
+                <div class="card-text">
+                    <h3>綠之鈴</h3>
+                    <span>Senecio rowleyanus</span>
+                </div>
+            </div>
+
+            <div class="liquid-card" onclick="openModal('rubber')">
+                <div class="img-box">
+                    <img src="image/Rubber+Tree.jpeg" alt="印度橡膠樹">
+                </div>
+                <div class="card-text">
+                    <h3>印度橡膠樹</h3>
+                    <span>Ficus elastica</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="liquid-modal">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            
+            <div class="modal-layout">
+                <div class="modal-visual">
+                    <img id="m-img" src="" alt="">
+                </div>
+                <div class="modal-content">
+                    <h2 id="m-title">TITLE</h2>
+                    <p id="m-sci" class="scientific">Scientific Name</p>
+                    
+                    <div class="scroll-content">
+                        <section>
+                            <h4>🌿 植物故事</h4>
+                            <p id="m-story">...</p>
+                        </section>
+                        
+                        <section>
+                            <h4>💧 照顧指南</h4>
+                            <ul id="m-care"></ul>
+                        </section>
+
+                        <section>
+                            <h4>💡 你知道嗎？</h4>
+                            <p id="m-fact" class="fun-fact">...</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
